@@ -1,0 +1,6 @@
+node_modules/
+iot-dashboard/node_modules/
+dist
+build
+.env
+.vscode/*
