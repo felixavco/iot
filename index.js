@@ -1,7 +1,7 @@
-const express = require("express");
 const cors = require("cors");
-const { Server } = require("socket.io");
 const http = require("http");
+const express = require("express");
+const socketIo = require("socket.io");
 
 const app = express();
 const PORT = process.env.PORT || 8000;
@@ -12,7 +12,7 @@ app.use(cors());
 
 const server = http.createServer(app);
 
-const io = new Server(server, {
+const io = socketIo(server, {
     cors: {
         origin: "*",
     }
@@ -28,12 +28,12 @@ io.on("connection", (socket) => {
 
     socket.on("led_on", () => {
         console.log("LED ON command received");
-        if (esp32Socket) esp32Socket.emit("led_on"); 
+        if (esp32Socket) esp32Socket.emit("led_on");
     });
 
     socket.on("led_off", () => {
         console.log("LED OFF command received");
-        if (esp32Socket) esp32Socket.emit("led_off"); 
+        if (esp32Socket) esp32Socket.emit("led_off");
     });
 
     socket.on("disconnect", () => {
@@ -45,10 +45,10 @@ io.on("connection", (socket) => {
     });
 });
 
-// app.get("/", (req, res) => {
-//     res.send("IoT LED Control Server is running.");
-// });
+app.get("/", (req, response) => {
+    response.send("IoT LED Control Server is running.");
+});
 
-app.listen(PORT, () => {
+server.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);
 });
